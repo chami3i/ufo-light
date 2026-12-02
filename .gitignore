@@ -1,0 +1,14 @@
+.DS_Store
+build/
+DerivedData/
+managed_components/
+sdkconfig
+sdkconfig.old
+xcuserdata/
+*.xcuserstate
+.vscode/
+.env
+.env.*
+!.env.example
+*.pem
+*.key

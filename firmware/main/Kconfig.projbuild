@@ -1,0 +1,73 @@
+menu "UFO Light"
+
+config UFO_TRIG_GPIO
+    int "HC-SR04 TRIG GPIO"
+    range 0 23
+    default 18
+    help
+        Example for ESP32-C6-DevKitC-1. Check your board pinout first.
+
+config UFO_ECHO_GPIO
+    int "HC-SR04 ECHO GPIO (3.3V level only)"
+    range 0 23
+    default 19
+
+config UFO_RED_GPIO
+    int "RGB module R GPIO"
+    range 0 23
+    default 20
+
+config UFO_GREEN_GPIO
+    int "RGB module G GPIO"
+    range 0 23
+    default 21
+
+config UFO_BLUE_GPIO
+    int "RGB module B GPIO"
+    range 0 23
+    default 22
+
+config UFO_RGB_COMMON_ANODE
+    bool "Common-anode RGB module (leave disabled for common cathode / minus pin)"
+    default n
+    help
+        Default wiring assumes a common-cathode module marked R/G/B/-.
+        Inspect the module before wiring. For common anode use 3.3V common,
+        not 5V, with the direct GPIO wiring described in the README.
+
+config UFO_COLOR_RED
+    int "Manual default color - red (0..255)"
+    range 0 255
+    default 0
+
+config UFO_COLOR_GREEN
+    int "Manual default color - green (0..255)"
+    range 0 255
+    default 255
+
+config UFO_COLOR_BLUE
+    int "Manual default color - blue (0..255)"
+    range 0 255
+    default 100
+
+config UFO_DETECT_CM
+    int "Approach distance (cm)"
+    range 2 400
+    default 40
+
+config UFO_AUTO_OFF_SECONDS
+    int "Time after last detection before switching off (seconds)"
+    range 1 3600
+    default 10
+
+config UFO_CONFIRM_SAMPLES
+    int "Consecutive near readings required"
+    range 1 10
+    default 2
+
+config UFO_BRIGHTNESS_PERCENT
+    int "LED PWM brightness (%)"
+    range 1 100
+    default 100
+
+endmenu
